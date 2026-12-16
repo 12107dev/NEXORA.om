@@ -1,0 +1,13 @@
+{
+  "name": "NEXORA",
+  "short_name": "NEXORA",
+  "description": "Digital. Designed. Delivered.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

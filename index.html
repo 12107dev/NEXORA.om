@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <title>NEXORA — Digital. Designed. Delivered. | Web Design Studio in Oman</title>
+    <meta
+      name="description"
+      content="NEXORA is an Oman-based digital studio designing and building premium websites, landing pages, e-commerce experiences and brand identities for ambitious businesses."
+    />
+    <meta name="keywords" content="web design Oman, website development Muscat, UI/UX design Oman, digital agency Oman, landing pages, e-commerce, branding" />
+    <meta name="author" content="NEXORA" />
+    <meta name="robots" content="index, follow" />
+    <!-- TODO: replace with the production domain -->
+    <link rel="canonical" href="https://www.nexora.om/" />
+
+    <!-- Theme / icons -->
+    <meta name="theme-color" content="#05070c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NEXORA" />
+    <meta property="og:title" content="NEXORA — Digital. Designed. Delivered." />
+    <meta
+      property="og:description"
+      content="Premium websites, digital experiences and brand identities, designed and built in Oman."
+    />
+    <meta property="og:url" content="https://www.nexora.om/" />
+    <meta property="og:image" content="https://www.nexora.om/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEXORA — Digital. Designed. Delivered." />
+    <meta name="twitter:description" content="Premium websites and digital experiences, designed and built in Oman." />
+    <meta name="twitter:image" content="https://www.nexora.om/og-image.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "NEXORA",
+        "slogan": "Digital. Designed. Delivered.",
+        "description": "Digital solutions and web design studio based in Oman.",
+        "url": "https://www.nexora.om/",
+        "logo": "https://www.nexora.om/favicon.svg",
+        "areaServed": "OM",
+        "address": { "@type": "PostalAddress", "addressCountry": "OM" }
+      }
+    </script>
+
+    <link rel="alternate" hreflang="en" href="https://www.nexora.om/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://www.nexora.om/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://www.nexora.om/" />
+
+    <!-- Apply saved theme and language before paint to avoid a flash.
+         Language priority: ?lang=ar|en in the URL, then the saved choice. -->
+    <script>
+      (function () {
+        var html = document.documentElement;
+        try {
+          var t = localStorage.getItem('nexora-theme');
+          if (t === 'light' || t === 'dark') html.setAttribute('data-theme', t);
+        } catch (e) {}
+        var l = null;
+        try {
+          l = new URLSearchParams(location.search).get('lang');
+          if (l !== 'ar' && l !== 'en') l = localStorage.getItem('nexora-lang');
+        } catch (e) {}
+        if (l === 'ar') {
+          html.lang = 'ar';
+          html.dir = 'rtl';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding:2rem;font-family:sans-serif">
+        NEXORA works best with JavaScript enabled. Email us at hello@nexora.om to start a project.
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

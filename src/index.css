@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Design tokens — every colour in the UI resolves to one of these.
+   Values are space-separated RGB so Tailwind can apply opacity.
+------------------------------------------------------------------- */
+:root,
+[data-theme='dark'] {
+  --bg: 5 7 12;          /* deep black */
+  --elev: 9 13 23;       /* raised background */
+  --surface: 13 19 33;   /* cards */
+  --navy: 11 22 48;      /* midnight navy */
+  --fg: 236 241 250;
+  --muted: 139 151 176;
+  --line: 255 255 255;   /* used at low opacity for hairlines */
+  --accent: 47 128 255;  /* electric blue */
+  --cyan: 34 211 238;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: 247 249 252;
+  --elev: 255 255 255;
+  --surface: 255 255 255;
+  --navy: 228 236 252;
+  --fg: 8 13 26;
+  --muted: 82 94 120;
+  --line: 10 24 52;
+  --accent: 29 99 237;
+  --cyan: 8 145 178;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-sans text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent;
+  }
+  .hairline {
+    @apply border border-line/[0.08];
+  }
+  .panel {
+    @apply rounded-xl border border-line/[0.08] bg-surface/60 backdrop-blur-sm;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, rgb(var(--fg)) 10%, rgb(var(--accent)) 55%, rgb(var(--cyan)) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* each wrapped line gets the full gradient instead of a slice of it */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  [dir='rtl'] .text-gradient {
+    background-image: linear-gradient(260deg, rgb(var(--fg)) 10%, rgb(var(--accent)) 55%, rgb(var(--cyan)) 95%);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(var(--line) / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line/[0.12] bg-bg/60 px-4 py-3 text-[0.95rem] text-fg placeholder:text-muted/60 transition-colors
+      focus:border-accent/70 focus:outline-none focus:ring-2 focus:ring-accent/20;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-red-500/60;
+  }
+  .field-select {
+    @apply appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b97b0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-size: 1rem;
+    background-position: right 1rem center;
+  }
+  .field-select option {
+    background: rgb(var(--elev));
+    color: rgb(var(--fg));
+  }
+}
+
+/* ------------------------------------------------------------------
+   Arabic / right-to-left
+------------------------------------------------------------------- */
+/* Arabic letters join — any tracking breaks the script. Latin-only
+   elements (e.g. the NEXORA wordmark) opt back in with .latin-tracking */
+[dir='rtl'] *:not(.latin-tracking) {
+  letter-spacing: normal !important;
+}
+/* Directional icons point the reading direction. `scale` composes after
+   the transform property, so hover nudges mirror correctly too. */
+[dir='rtl'] .lucide-arrow-right,
+[dir='rtl'] .lucide-arrow-left,
+[dir='rtl'] .lucide-arrow-up-right {
+  scale: -1 1;
+}
+/* Arabic needs more vertical room than tight Latin display settings */
+[dir='rtl'] .text-display-xl {
+  line-height: 1.28;
+}
+[dir='rtl'] .text-display-lg,
+[dir='rtl'] .text-display-md {
+  line-height: 1.4;
+}
+[dir='rtl'] .field-select {
+  background-position: left 1rem center;
+  padding-left: 2.5rem;
+  padding-right: 1rem;
+}
+[dir='rtl'] .eyebrow {
+  font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
